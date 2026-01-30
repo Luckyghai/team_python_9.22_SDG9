@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import { 
-  Shield, 
-  Code2, 
-  Users, 
-  Trophy, 
-  Rocket, 
+import {
+  Shield,
+  Code2,
+  Users,
+  Trophy,
+  Rocket,
   Brain,
   Lock,
   BarChart3,
@@ -16,21 +16,21 @@ export default function HomePage() {
   return (
     <div className="min-h-screen">
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 glass">
+      <nav className="fixed top-0 left-0 right-0 z-50 glass shadow-lg shadow-primary-500/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-2">
-              <Shield className="w-8 h-8 text-primary-500" />
-              <span className="text-xl font-bold gradient-text">HackShield</span>
+              <Shield className="w-8 h-8 text-primary-500 drop-shadow-[0_0_8px_rgba(168,85,247,0.6)]" />
+              <span className="text-xl font-bold gradient-text glow-text">HackShield</span>
             </div>
             <div className="hidden md:flex items-center gap-8">
-              <Link href="/hackathons" className="text-dark-200 hover:text-white transition-colors">
+              <Link href="/dashboard/hackathons" className="text-dark-200 hover:text-white transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.4)]">
                 Hackathons
               </Link>
-              <Link href="/projects" className="text-dark-200 hover:text-white transition-colors">
+              <Link href="/dashboard/projects" className="text-dark-200 hover:text-white transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(6,182,212,0.4)]">
                 Projects
               </Link>
-              <Link href="/contributors" className="text-dark-200 hover:text-white transition-colors">
+              <Link href="/dashboard/investments" className="text-dark-200 hover:text-white transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(20,184,166,0.4)]">
                 Contributors
               </Link>
             </div>
@@ -48,27 +48,28 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 px-4 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-900/20 via-transparent to-secondary-900/20" />
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary-500/10 rounded-full blur-3xl" />
-        
-        <div className="relative max-w-7xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/10 border border-primary-500/20 mb-8">
+        {/* Floating gradient orbs */}
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-primary-500/20 to-secondary-500/20 rounded-full blur-3xl floating" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-secondary-500/20 to-accent-500/20 rounded-full blur-3xl floating" style={{ animationDelay: '2s' }} />
+        <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-gradient-to-br from-accent-500/15 to-primary-500/15 rounded-full blur-3xl floating" style={{ animationDelay: '4s' }} />
+
+        <div className="relative max-w-7xl mx-auto text-center z-10">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border-primary-500/30 mb-8 animate-glow-pulse">
             <Zap className="w-4 h-4 text-primary-400" />
-            <span className="text-sm text-primary-300">The Future of Hackathons is Here</span>
+            <span className="text-sm text-primary-300 font-medium">The Future of Hackathons is Here</span>
           </div>
-          
+
           <h1 className="text-5xl md:text-7xl font-bold mb-6">
-            <span className="gradient-text">Code. Compete.</span>
+            <span className="gradient-text glow-text">Code. Compete.</span>
             <br />
-            <span className="text-white">Collaborate.</span>
+            <span className="text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">Collaborate.</span>
           </h1>
-          
-          <p className="text-xl text-dark-300 max-w-3xl mx-auto mb-12">
-            The complete hackathon platform with a lockdown IDE, AI-powered fairness engine, 
+
+          <p className="text-xl text-dark-200 max-w-3xl mx-auto mb-12 drop-shadow-lg">
+            The complete hackathon platform with a lockdown IDE, AI-powered fairness engine,
             real-time collaboration, and a marketplace to turn your projects into products.
           </p>
-          
+
           <div className="flex flex-wrap justify-center gap-4">
             <Link href="/auth/register?role=participant" className="btn-primary text-lg px-8 py-4">
               Join as Participant
@@ -97,14 +98,14 @@ export default function HomePage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, index) => (
-              <div key={index} className="card-hover group">
-                <div className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 ${feature.color}`}>
+              <div key={index} className="glass-card group hover:scale-105 transition-all duration-300">
+                <div className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 backdrop-blur-xl ${feature.color} shadow-lg`}>
                   <feature.icon className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2 group-hover:text-primary-400 transition-colors">
                   {feature.title}
                 </h3>
-                <p className="text-dark-400">{feature.description}</p>
+                <p className="text-dark-300">{feature.description}</p>
               </div>
             ))}
           </div>
@@ -112,15 +113,16 @@ export default function HomePage() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-20 px-4 bg-gradient-to-r from-primary-900/20 via-transparent to-secondary-900/20">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-20 px-4 relative">
+        <div className="absolute inset-0 bg-gradient-to-r from-primary-900/10 via-transparent to-secondary-900/10" />
+        <div className="max-w-7xl mx-auto relative">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-4xl md:text-5xl font-bold gradient-text mb-2">
+              <div key={index} className="text-center glass-card shimmer-effect">
+                <div className="text-4xl md:text-5xl font-bold gradient-text glow-text mb-2">
                   {stat.value}
                 </div>
-                <div className="text-dark-400">{stat.label}</div>
+                <div className="text-dark-300 font-medium">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -141,14 +143,14 @@ export default function HomePage() {
 
           <div className="grid md:grid-cols-3 gap-8">
             {userTypes.map((type, index) => (
-              <div key={index} className="card-hover text-center">
-                <div className="text-6xl mb-4">{type.emoji}</div>
-                <h3 className="text-2xl font-bold mb-4">{type.title}</h3>
-                <p className="text-dark-400 mb-6">{type.description}</p>
+              <div key={index} className="glass-card text-center gradient-border hover:scale-105 transition-all duration-300">
+                <div className="text-6xl mb-4 drop-shadow-[0_0_20px_rgba(168,85,247,0.3)]">{type.emoji}</div>
+                <h3 className="text-2xl font-bold mb-4 gradient-text">{type.title}</h3>
+                <p className="text-dark-300 mb-6">{type.description}</p>
                 <ul className="text-left space-y-2 mb-6">
                   {type.features.map((feature, i) => (
-                    <li key={i} className="flex items-center gap-2 text-dark-300">
-                      <div className="w-1.5 h-1.5 rounded-full bg-primary-500" />
+                    <li key={i} className="flex items-center gap-2 text-dark-200">
+                      <div className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 shadow-[0_0_8px_rgba(168,85,247,0.6)]" />
                       {feature}
                     </li>
                   ))}
@@ -163,17 +165,18 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="card bg-gradient-to-br from-primary-900/50 to-secondary-900/50 border-primary-500/20">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+      <section className="py-20 px-4 relative">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary-500/5 via-secondary-500/5 to-accent-500/5 blur-3xl" />
+        <div className="max-w-4xl mx-auto text-center relative">
+          <div className="glass-card gradient-border animate-glow-pulse">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 gradient-text glow-text">
               Ready to Build the Future?
             </h2>
-            <p className="text-dark-300 mb-8">
+            <p className="text-dark-200 mb-8 text-lg">
               Join thousands of developers, organizations, and investors on HackShield Portal.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/hackathons" className="btn-primary text-lg px-8 py-4">
+              <Link href="/dashboard/hackathons" className="btn-primary text-lg px-8 py-4">
                 Browse Hackathons
               </Link>
               <Link href="/auth/register" className="btn-secondary text-lg px-8 py-4">
